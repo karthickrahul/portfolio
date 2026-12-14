@@ -82,7 +82,7 @@ window.SITE = {
   projects: [
     {
       featured: true,
-      title: "Robotic assembly cell: cycle-time study",
+      title: "Future Factories: robotic assembly cell study",
       kind: "Industrial data analysis · Python",
       status: "Phases 1–4 done",
       url: "https://github.com/karthickrahul/future-factories",
