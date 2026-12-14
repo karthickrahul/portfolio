@@ -16,7 +16,7 @@ window.SITE = {
     "headline":       1,   // your name at the top
     "section-titles": 1,   // "Experience", "Projects", "Skills"...
     "card-titles":    1,   // titles of jobs, projects, skill groups
-    "numbers":        1,   // "2 yrs  20%  1 live" under the intro
+    "numbers":        1,   // the three numbers under the intro
     "text":           1    // all normal paragraph text
   },
 
@@ -43,11 +43,11 @@ window.SITE = {
     headline: "Focused on",              // text before the rotating red words
     // These rotate in red, in sync with the drawing (impeller, control chart, gear).
     rotatingWords: ["process engineering", "quality & SPC", "supply chain planning", "CAD & mechanical design"],
-    intro: "M.Sc. Industrial Engineering student at **VŠB – Technical University of Ostrava**. Mechanical engineer with two years in **quality and production** on a pump manufacturing floor, now building data tools for manufacturing.",
+    intro: "M.Sc. Industrial Engineering student at **VŠB – Technical University of Ostrava**. Mechanical engineer with hands-on experience in **quality and production** on a pump manufacturing floor, now analysing real production data with SPC, simulation and computer vision.",
     stats: [
-      { value: "2",  unit: "yrs",  text: "Quality & production at Sri Vigneshwaraa Pumps, Coimbatore" },
-      { value: "20", unit: "%",    text: "Pump shaft efficiency gain from a CAD redesign" },
-      { value: "1",  unit: "live", text: "Web app anyone can test: the Factory Optimization Suite" }
+      { value: "20", unit: "%",    text: "Pump shaft efficiency gain from a CAD redesign at Sri Vigneshwaraa Pumps" },
+      { value: "98", unit: "%",    text: "Defective parts flagged by my YOLO steel-defect model on the NEU-DET test set" },
+      { value: "+16", unit: "%",   text: "Output per shift in a validated simulation of a 4-robot assembly cell" }
     ]
   },
 
@@ -58,7 +58,7 @@ window.SITE = {
     ],
     facts: [
       { label: "Study",       value: "M.Sc. Industrial Engineering, VŠB – TU Ostrava (exp. Jun 2027)" },
-      { label: "Degree",      value: "B.E. Mechanical Engineering, Anna University (2024)" },
+      { label: "Degree",      value: "B.E. Mechanical Engineering, KPR Institute of Engineering and Technology, Anna University (2024)" },
       { label: "Looking for", value: "Internships & graduate roles: process, quality, supply chain, CAD design" },
       { label: "Based in",    value: "Ostrava, Czech Republic" }
     ]
@@ -70,10 +70,10 @@ window.SITE = {
   // Experience & education, oldest first (the site shows newest first).
   // A line with when: "Now" is hidden from the list.
   career: [
-    { when: "2020 – 2024",         title: "B.E. Mechanical",       org: "KPR College of Engineering & Technology", text: "SAE India electric four-wheeler design competition: CAD/CAM for vehicle subsystems." },
+    { when: "2020 – 2024",         title: "B.E. Mechanical",       org: "KPR Institute of Engineering and Technology", text: "SAE India electric four-wheeler design competition: CAD/CAM for vehicle subsystems." },
     { when: "Jul 2022 – Jun 2023", title: "R&D Intern",            org: "Kone Elevators, Chennai",                 text: "Safety door prototype development." },
-    { when: "Aug 2023 – Jun 2025", title: "Quality & Production",  org: "Sri Vigneshwaraa Pumps, Coimbatore",      text: "20% pump shaft efficiency gain via CAD redesign. DMAIC project on final-inspection rejection rate." },
-    { when: "Sep 2025 →",          title: "M.Sc. Industrial Eng.", org: "VŠB – TU Ostrava",                        text: "Thesis: selecting an industrial CT system and planning its procurement and rollout." },
+    { when: "Aug 2024 – Jun 2025", title: "Quality & Production Engineer", org: "Sri Vigneshwaraa Pumps, Coimbatore", text: "20% pump shaft efficiency gain via CAD redesign. Designed fixtures. DMAIC project on final-inspection rejection rate, working under ISO 9001 procedures." },
+    { when: "Sep 2025 →",          title: "M.Sc. Industrial Eng.", org: "VŠB – TU Ostrava",                        text: "Thesis: analysis of workpiece probe accuracy on CNC turning and milling machines and its use in manufacturing." },
     { when: "Now",                 title: "Next step",             org: "Czech Republic / EMEA",                   text: "Looking for a role in process, quality, supply chain or CAD design engineering." }
   ],
 
@@ -82,6 +82,22 @@ window.SITE = {
   projects: [
     {
       featured: true,
+      title: "Robotic assembly cell: cycle-time study",
+      kind: "Industrial data analysis · Python",
+      status: "Phases 1–4 done",
+      url: "https://github.com/karthickrahul/future-factories",
+      text: "Data-driven study of a 4-robot assembly cell using 8 hours of open industrial sensor and camera data (Future Factories, University of South Carolina). Median cycle time **295 s**; over half of every cycle sits in two states. The undisturbed process is very stable (**Cpk 4.15** against an assumed 300 s target), yet **20%** of cycles run long because of disturbances. A validated SimPy model shows **+16%** output per shift from halving the conveyor/wait state.",
+      tags: ["Time study", "SPC (I-MR, Cpk)", "Anomaly detection", "SimPy", "pandas", "Jupyter"],
+      links: [{ label: "Project & results on GitHub", url: "https://github.com/karthickrahul/future-factories" }],
+      modules: [
+        { name: "Cycle-time study", detail: "State-time table, bottleneck Pareto, slow-cycle losses" },
+        { name: "SPC", detail: "I-MR charts, capability, drift in the conveyor state" },
+        { name: "Sensor fault detection", detail: "Gripper failure caught 15 s after it occurred, no false alarms" },
+        { name: "Image data check", detail: "Fixed a 9.9 s camera/PLC clock offset; documented negative result" },
+        { name: "Discrete-event simulation", detail: "Validated baseline (295.5 s vs 295.4 s measured), improvement scenarios" }
+      ]
+    },
+    {
       title: "Factory Optimization Suite",
       kind: "Web app · Python + JS",
       status: "live",
@@ -122,11 +138,11 @@ window.SITE = {
       tags: ["Python", "Streamlit", "FMEA", "8D"]
     },
     {
-      title: "Industrial CT selection",
+      title: "Workpiece probe accuracy",
       kind: "M.Sc. thesis",
       status: "progress",
-      text: "Weighted criteria and a multi-criteria comparison of three supplier offers, then a procurement, installation and acceptance plan.",
-      tags: ["MCDM", "Procurement", "Metrology"]
+      text: "Analysis of workpiece probe accuracy and its applications in manufacturing: measuring accuracy and probing time on the department's CNC turning and milling machines, then productivity and cost recommendations.",
+      tags: ["Metrology", "CNC", "In-process measurement"]
     },
     {
       title: "Assembly rationalization",
@@ -138,17 +154,17 @@ window.SITE = {
   ],
 
   skills: [
-    { title: "Quality",    items: ["SPC, Cp / Cpk", "FMEA, 8D", "DMAIC, Gage R&R", "Pareto, fishbone", "Control plans, SOPs"] },
-    { title: "Design",     items: ["Fusion 360", "CATIA V5", "Creo, AutoCAD", "GD&T", "Fixture & tooling design"] },
-    { title: "Data",       items: ["Python, Pandas, Matplotlib", "Streamlit, FastAPI", "Power BI (DAX)", "Excel, basic VBA", "Git & GitHub"] },
+    { title: "Quality",    items: ["SPC, Cp / Cpk", "FMEA, 8D", "DMAIC, Gage R&R", "Pareto, fishbone", "Control plans, ISO 9001"] },
+    { title: "Design",     items: ["SolidWorks, Fusion 360", "CATIA V5, Creo, Solid Edge", "AutoCAD", "GD&T", "Fixture design, BOMs"] },
+    { title: "Data",       items: ["Python, pandas, Matplotlib", "SimPy simulation, Jupyter", "Streamlit, FastAPI", "Power BI (DAX), Excel / VBA", "Git & GitHub"] },
     { title: "Production & supply chain", items: ["Demand & production forecasting", "Sales tracking & KPI reporting", "Line balancing", "CNC / VMC machining", "Additive manufacturing"] }
   ],
 
   credentials: [
     { tag: "Degree · 2027 exp.", title: "M.Sc. Industrial Engineering", text: "VŠB – Technical University of Ostrava" },
-    { tag: "Degree · 2024",      title: "B.E. Mechanical Engineering",  text: "KPR College of Engineering & Technology, Anna University" },
+    { tag: "Degree · 2024",      title: "B.E. Mechanical Engineering",  text: "KPR Institute of Engineering and Technology, Anna University" },
     { tag: "Certificate",        title: "Power BI: Data Transformation with DAX", text: "Data modelling and KPI dashboards" },
-    { tag: "In progress",        title: "Six Sigma Black Belt",         text: "With a live DMAIC project on pump final inspection" }
+    { tag: "Certificate",        title: "Lean Six Sigma Black Belt Specialization", text: "Plus a live DMAIC project on pump final inspection" }
   ],
 
   contact: {

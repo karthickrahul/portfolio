@@ -1,6 +1,6 @@
 # Karthick's portfolio
 
-Live site: **https://karthickrahul.github.io/portfolio/**
+Live site: **https://karthick-srinivasan.netlify.app**
 
 ## How to edit (no coding needed)
 
